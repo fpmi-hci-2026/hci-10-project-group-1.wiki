@@ -2,23 +2,23 @@
 
 **[[Главная|Home]]**
 
-**Проектирование**
+**Требования**
 - [[Функциональные требования]]
+- [[Пользовательские истории]]
 - [[Дополнительная спецификация]]
+
+**Проектирование**
 - [[Схема базы данных]]
 - [[API проекта]]
 - [[Диаграмма файлов приложения]]
+- [[Дизайн]]
 
 **Команда**
 - [[Презентация проекта]]
+- [[Отчёты]]
 
 ---
 
-**Отчёты**
-- [ЛР№1](https://github.com/fpmi-hci-2026/hci-10-project-group-1/blob/main/docs/ЛабРабота1_ПЧМИ.docx)
-- [ЛР№2](https://github.com/fpmi-hci-2026/hci-10-project-group-1/blob/main/docs/ЛабРабота2_ПЧМИ.pdf)
-- [ЛР№3](https://github.com/fpmi-hci-2026/hci-10-project-group-1/blob/main/docs/lab3/README.md)
-
 **Ссылки**
 - [Репозиторий](https://github.com/fpmi-hci-2026/hci-10-project-group-1)
-- [GitHub Pages](https://fpmi-hci-2026.github.io/hci-10-project-group-1/)
+- [Сайт проекта (GitHub Pages)](https://fpmi-hci-2026.github.io/hci-10-project-group-1/)
