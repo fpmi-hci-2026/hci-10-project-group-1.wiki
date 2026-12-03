@@ -376,3 +376,24 @@ GET  /api/v1/admin/complaints
 | `/returns` | ФТ-6.1 … ФТ-6.14 | [Оформление возврата](https://github.com/fpmi-hci-2026/hci-10-project-group-1/blob/main/docs/lab3/README.md#475-оформление-возврата-или-обмена) |
 | `/seller/*` | ФТ-8.1 … ФТ-8.18 | [Генерация описания](https://github.com/fpmi-hci-2026/hci-10-project-group-1/blob/main/docs/lab3/README.md#32-диаграмма-последовательности-sequence-diagram) |
 | `/moderation/*`, `/admin/*` | ФТ-9.1 … ФТ-9.21 | [Модерация карточки](https://github.com/fpmi-hci-2026/hci-10-project-group-1/blob/main/docs/lab3/README.md#473-модерация-карточки) |
+
+---
+
+## 6. Соответствие реализации
+
+Сверено с контроллерами серверной части 03.12.2026. Живая документация всех операций — в
+[Swagger UI развёрнутой версии](https://marketshop-gateway.onrender.com/swagger-ui.html).
+
+- Все операции со страницы, кроме одной, реализованы по тем же путям: лента, каталог, поиск и подсказки, поиск по
+  штрихкоду, карточка, совет по размеру, корзина и избранное, заказ и оплата, возвраты, отзывы, модерация, правила
+  генерации.
+- **Не реализован** поиск по фото `POST /api/v1/search/by-photo`: нужна отдельная модель распознавания, перенесён в
+  план развития.
+- **Добавлено при реализации:** вход и обновление токена (`/api/v1/auth/*`), кабинет продавца — изменение и удаление
+  товара (`PATCH`, `DELETE /api/v1/seller/products/{id}`), черновики описаний (`/api/v1/seller/descriptions`),
+  аналитика и возвраты продавца, тестовая оплата для демонстрации, чат помощника (`POST /api/v1/assistant/chat`),
+  уведомления.
+- Ошибки во всех сервисах отдаются в формате problem+json (RFC 9457) с машинным кодом: `VALIDATION` с перечнем
+  полей, `BAD_PARAMETER`, `BAD_BODY`, `NOT_FOUND`, `FORBIDDEN`, `OUT_OF_STOCK` и другие.
+- Доменные события в облачной версии доставляются по HTTP (`/internal/events`) вместо Kafka. Состав событий тот же.
+- Контракт проверяют 18 API-тестов Playwright с JSON-схемами: [отчёт ЛР№9](https://github.com/fpmi-hci-2026/hci-10-project-group-1/blob/main/docs/lab9/README.md).
